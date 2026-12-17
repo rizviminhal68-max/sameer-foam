@@ -191,7 +191,7 @@ table { border-collapse: collapse; }
 .nav-link:focus-visible,
 .faq-q:focus-visible,
 .slider-btn:focus-visible,
-.mcta:focus-visible,
+.float-cta:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
@@ -1699,84 +1699,36 @@ a.footer-contact-item:hover { color: var(--orange); }
   flex-wrap: wrap;
 }
 .footer-copy, .footer-note { font-size: 13px; color: #93a4b1; }
-/* ==================== MOBILE STICKY CTA BAR ==================== */
-.mobile-cta-bar {
-  display: none;
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  z-index: 600;
-  background: #fff;
-  border-top: 1px solid #dfe5ea;
-  box-shadow: 0 -6px 20px rgba(24,44,59,0.1);
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  gap: 10px;
-}
-.mcta {
-  flex: 1;
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  border: 1px solid transparent;
-  min-height: 50px;
-}
-.mcta-call { background: var(--orange); color: #fff; }
-.mcta-wa { background: #25A06A; color: #fff; }
-.mcta-quote { background: #f3f5f7; color: var(--navy); border-color: #d7dfe6; }
-.mcta svg { flex-shrink: 0; }
-
-/* Floating WhatsApp (desktop) */
-.wa-float {
+/* ==================== FLOATING CONTACT CTAS ==================== */
+.float-ctas {
   position: fixed;
   right: 24px;
   bottom: 28px;
-  width: 60px;
-  height: 60px;
-  background: #25A06A;
-  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 650;
+}
+.float-cta {
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 28px rgba(37, 160, 106, 0.38);
-  z-index: 550;
-  transition: all var(--transition);
-  text-decoration: none;
-}
-.wa-float:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 34px rgba(37, 160, 106, 0.42); }
-.wa-float-text {
-  position: absolute;
-  right: 74px;
-  background: var(--navy);
   color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 10px 16px;
-  border-radius: 6px;
-  white-space: nowrap;
-  box-shadow: 0 8px 18px rgba(24,44,59,0.2);
-  opacity: 0;
-  transform: translateX(6px);
-  pointer-events: none;
-  transition: all var(--transition);
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(24,44,59,0.22);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
 }
-.wa-float-text::after {
-  content: '';
-  position: absolute;
-  right: -6px;
-  top: 50%;
-  width: 12px; height: 12px;
-  background: var(--navy);
-  transform: translateY(-50%) rotate(45deg);
+.float-cta:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 16px 30px rgba(24,44,59,0.28);
+  filter: brightness(1.03);
 }
-.wa-float:hover .wa-float-text { opacity: 1; transform: translateX(0); }
+.float-cta-call { background: var(--orange); }
+.float-cta-wa { background: #25A06A; box-shadow: 0 10px 28px rgba(37, 160, 106, 0.38); }
+.float-cta-wa:hover { box-shadow: 0 16px 34px rgba(37, 160, 106, 0.42); }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1280px) {
@@ -1836,9 +1788,8 @@ a.footer-contact-item:hover { color: var(--orange); }
   :root { --header-h: 72px; }
   .container { width: min(100% - 40px, var(--container)); }
   .section { padding: 60px 0; }
-  body { padding-bottom: 86px; }
-  .mobile-cta-bar { display: flex; }
-  .wa-float { display: none; }
+  .float-ctas { right: 16px; bottom: 20px; gap: 12px; }
+  .float-cta { width: 54px; height: 54px; }
 
   .brand-mark svg { width: 42px; height: 42px; }
   .brand-line { font-size: 18px; }
@@ -1913,8 +1864,6 @@ a.footer-contact-item:hover { color: var(--orange); }
   .nav-call-text { display: inline; }
   .hero-title { font-size: 36px; }
   .btn-lg { padding: 16px 24px; }
-  .mcta span { font-size: 12px; }
-  .mcta { gap: 6px; padding: 14px 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
