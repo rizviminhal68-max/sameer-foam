@@ -1,4 +1,4 @@
-﻿const preferred = Number(process.env.PORT) || 3000;
+const preferred = Number(process.env.PORT) || 3000;
 
 function start(port, triesLeft) {
   try {
